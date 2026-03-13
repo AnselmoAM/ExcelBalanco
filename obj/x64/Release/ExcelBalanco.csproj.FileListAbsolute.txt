@@ -1,0 +1,16 @@
+F:\C#\Suplemento\ExcelBalanco\bin\x64\Release\ExcelBalanco.dll
+F:\C#\Suplemento\ExcelBalanco\bin\x64\Release\ExcelBalanco.pdb
+F:\C#\Suplemento\ExcelBalanco\bin\x64\Release\ExcelBalanco.dll.manifest
+F:\C#\Suplemento\ExcelBalanco\bin\x64\Release\ExcelBalanco.vsto
+F:\C#\Suplemento\ExcelBalanco\bin\x64\Release\Microsoft.Office.Tools.Common.v4.0.Utilities.dll
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.csproj.AssemblyReference.cache
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.csproj.ResolveComReference.cache
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.FormSelecaoServico.resources
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.Properties.Resources.resources
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.csproj.GenerateResource.cache
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.csproj.CoreCompileInputs.cache
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBal.C4210DDF.Up2Date
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.dll
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.pdb
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.FormSelecaoArquivo.resources
+F:\C#\Suplemento\ExcelBalanco\obj\x64\Release\ExcelBalanco.FormMapeamento.resources
