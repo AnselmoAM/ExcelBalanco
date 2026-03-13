@@ -33,6 +33,7 @@ namespace ExcelBalanco
 		private int colResumoCodigos = 0;				// Onde escrever na Lista 1
 		private int colResumoCertificados = 0;			// Onde escrever na Lista 1
 		private Excel.Range rangeNamePrincipal = null;
+		private Excel.Range rangeContrato = null;
 		private Excel.Worksheet wsAtiva = null;
 		private BindingSource bsDetalhes = new BindingSource();
 
@@ -100,7 +101,7 @@ namespace ExcelBalanco
 
 			// PARTE B: MAPEIA ORIGENS NA LISTA 2 ---
 			// Usando Type.Missing para os parâmetros que não queremos preencher
-			Excel.Range rangeContrato = ws.Columns[1].Find(
+			rangeContrato = ws.Columns[1].Find(
 				"CONTRATO", 
 				Type.Missing,
 				Excel.XlFindLookIn.xlValues,
@@ -307,6 +308,8 @@ namespace ExcelBalanco
 			//Excel.Worksheet ws = wsAtiva ?? Globals.ThisAddIn.Application.ActiveSheet;
 
 			instrumentosOcupados.Clear();
+			vinculos.Clear();
+
 			var listaDetalhes = (List<ItemDetalhado>)bsDetalhes.DataSource;
 			if (listaDetalhes == null) return;
 
@@ -321,12 +324,15 @@ namespace ExcelBalanco
 				if(valorQtd!=null && !string.IsNullOrEmpty(valorQtd.ToString()))
 				{
 					// Se já tem dado no Excel, pinta de cinza para indicar "Concluído"
-					row.DefaultCellStyle.BackColor = Color.LightGray;
+					//REMOVIDO row.DefaultCellStyle.BackColor = Color.LightGray;
 
 					// Busca pelo certificado (único)
 					var textoCertificados = wsAtiva.Cells[itemPai.Linha, colResumoCertificados].Value?.ToString();
 					if(!string.IsNullOrEmpty(textoCertificados))
 					{
+						if (!vinculos.ContainsKey(itemPai.Linha))
+							vinculos[itemPai.Linha] = new List<int>();
+
 						// split robusto (aceita vírgula ou ponto e vírgula)
 						string[] certs = textoCertificados.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
 						foreach(var c in certs)
@@ -334,16 +340,30 @@ namespace ExcelBalanco
 							string certLimpo = c.Trim();
 
 							var instrumento = listaDetalhes.FirstOrDefault(x => x.Certificado == certLimpo);
+							
 							if(instrumento != null)
 							{
 								if (!instrumentosOcupados.ContainsKey(instrumento.Linha))
+								{
 									instrumentosOcupados.Add(instrumento.Linha, itemPai.Linha);
+									vinculos[itemPai.Linha].Add(instrumento.Linha); // RECONSTRÓI O VÍNCULO
+								}
+
+								/*// 2. O PULO DO GATO: Alimenta o dicionário da ESQUERDA (o que faltava!)
+								if (!vinculos.ContainsKey(itemPai.Linha))
+									vinculos[itemPai.Linha] = new List<int>();
+
+								if (!vinculos[itemPai.Linha].Contains(instrumento.Linha))
+									vinculos[itemPai.Linha].Add(instrumento.Linha);*/
 
 							}
 						}
 					}
 				}
 			}
+			//dgvDetalhes.Refresh();
+			// Agora os dois grids vão se pintar sozinhos baseados nos dicionários que acabamos de carregar
+			dgvGenericos.Refresh();
 			dgvDetalhes.Refresh();
 		}
 
@@ -518,8 +538,9 @@ namespace ExcelBalanco
             var itemPai = (ItemGenerico)dgvGenericos.Rows[e.RowIndex].DataBoundItem;
             if (itemPai == null) return;
 
-            // Se este Pai tem filhos vinculados no dicionário, fica cinza
-            if (vinculos.ContainsKey(itemPai.Linha))
+			// Se este Pai tem filhos vinculados no dicionário, fica cinza
+			// Se o dicionário de vínculos TEM essa linha e a lista de filhos não está vazia
+			if (vinculos.ContainsKey(itemPai.Linha) && vinculos[itemPai.Linha].Count > 0)
             {
                 e.CellStyle.BackColor = Color.LightGray;
 				e.CellStyle.ForeColor = Color.Black;	// Garante que o texto seja legível
@@ -823,6 +844,128 @@ namespace ExcelBalanco
 			dgvDetalhes.DataSource = listaFiltrada;
 
 			dgvDetalhes.Refresh();
+		}
+
+		private void btnProcessarSobras_Click(object sender, EventArgs e)
+		{
+			if (rangeContrato == null)
+			{
+				MessageBox.Show("Âncora 'CONTRATO' não localizada. Tente mapear a planilha novamente.");
+				return;
+			}
+			// 1.  identifica as sobras usando LINQ
+			var gruposParaCriar = ((List<ItemDetalhado>)bsDetalhes.DataSource)
+				.Where(x => !instrumentosOcupados.ContainsKey(x.Linha))
+				.GroupBy(x => new { x.Descricao, x.ValorUnitario })
+				.Select(g => new
+				{
+					NomeBase = g.Key.Descricao,
+					PrecoUnit = g.Key.ValorUnitario,
+					Quantidade = g.Count(),
+					LinhasFilhas = g.Select(i => i.Linha).ToList()
+				}).ToList();
+
+			if(gruposParaCriar.Count==0)
+			{
+				MessageBox.Show("Não há itens sobrando para agrupar.");
+				return;
+			}
+
+			try
+			{
+				// 2. Localiza a linha do CONTRATO (a âncora)
+				int linhaCorte = rangeContrato.Row;
+				int qtdNovasLinhas = gruposParaCriar.Count;
+
+				// 3. ABRE ESPAÇO NO EXCEL (Inserção em bloco)
+				// Selecionamos o número de linhas necessárias acima do contrato
+				Excel.Range rangeParaInserir = wsAtiva.Range[wsAtiva.Cells[linhaCorte, 1], wsAtiva.Cells[linhaCorte + qtdNovasLinhas - 1, 1]];
+				rangeParaInserir.EntireRow.Insert(Excel.XlInsertShiftDirection.xlShiftDown);
+
+				// --- LINHA MAIS IMPORTANTE: CORREÇÃO DE MEMÓRIA ---
+				// Agora que o Excel empurrou tudo para baixo, avisamos nossos objetos
+				CorrigirEnderecosAposInsercao(linhaCorte, qtdNovasLinhas);
+
+				// 4. PREENCHE OS NOVOS ITENS NO EXCEL
+				int linhaAtual = linhaCorte;
+				string etiquetaStatus = "[A MAIS - SEM ITEM NO CONTRATO]";
+
+				foreach(var grupo in gruposParaCriar)
+				{
+					// Nome do Item (descrição do grupo)
+					wsAtiva.Cells[linhaAtual, rangeNamePrincipal.Column].Value2 = grupo.NomeBase;
+
+					// O Preço na coluna "Valor unitário" na Lista 1 (mapeado no Load)
+					if(colPrecoLista1>0)
+					{
+						// Escrever o preço que o LINQ trouxe na Lista 2
+						wsAtiva.Cells[linhaAtual, colPrecoLista1].Value2 = grupo.PrecoUnit;
+					}
+
+					// Coluna de Status (2 colunas após Certificados para segurança)
+					wsAtiva.Cells[linhaAtual, colResumoCertificados + 1].Value2 = etiquetaStatus;
+
+					// 5. CRIA O VÍNCULO AUTOMÁTICO NA MEMÓRIA
+					// Registrar o nomo "Pai" no dicionário de vínculos
+					if (!vinculos.ContainsKey(linhaAtual))
+						vinculos[linhaAtual] = new List<int>();
+
+					foreach(int linhaFilho in grupo.LinhasFilhas)
+					{
+						// Como chamamos o 'CorrigirEnderecos' antes, 'linhaFilho' já está com o valor novo!
+						vinculos[linhaAtual].Add(linhaFilho);
+						instrumentosOcupados[linhaFilho] = linhaAtual;
+					}
+
+					linhaAtual++;
+				}
+
+				// 6. FINALIZAÇÃO
+				// Atualiza a planilha (soma, certificados, etc) usando o método que já temos
+				btnOrganizar_Click(null, null);
+
+				// Regarrega a lista da Esquerda para mostrar os novos itens criados
+				MapearColunasPlanilha();
+
+				lblStatus.Text = $"Sucesso! {qtdNovasLinhas} novos grupos criados e vinculados.";
+				lblStatus.ForeColor = Color.DarkGreen;
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show("Erro ao processar sobras: " + ex.Message);
+			}
+		}
+
+		private void CorrigirEnderecosAposInsercao(int linhaCorte, int quantidadeInserida)
+		{
+			// 1. Atualiza a lista principal de dados (RAM)
+			var listaCompleta = (List < ItemDetalhado >) bsDetalhes.DataSource;
+			foreach(var item in listaCompleta.Where(x=>x.Linha >= linhaCorte))
+			{
+				item.Linha += quantidadeInserida;
+
+			}
+
+			// 2. Atualiza o dicionário de ocupação (RAM)
+			// Criamos um novo para evitar erro de "coleção modificada" durante o loop
+			var novoOcupados = new Dictionary<int, int>();
+			foreach(var par in instrumentosOcupados)
+			{
+				int filho = (par.Key >= linhaCorte) ? par.Key + quantidadeInserida : par.Key;
+				int pai = (par.Value >= linhaCorte) ? par.Value + quantidadeInserida : par.Value;
+				novoOcupados.Add(filho, pai);
+			}
+			instrumentosOcupados = novoOcupados;
+
+			// 3. Atualiza os vinculos existentes
+			var novoVinculos = new Dictionary<int, List< int >> ();
+			foreach(var par in vinculos)
+			{
+				int pai = (par.Key>=linhaCorte)?par.Key+quantidadeInserida:par.Key;
+				var novosFilhos = par.Value.Select(f => f >= linhaCorte ? f + quantidadeInserida : f).ToList();
+				novoVinculos.Add(pai, novosFilhos);
+			}
+			vinculos = novoVinculos;
 		}
 	}
 }
