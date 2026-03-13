@@ -1,37 +1,37 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\C#\\Suplemento\\ExcelBalanco\\",
+  "WorkspaceRootPath": "F:\\C#\\Suplemento\\ExcelBalanco\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|d:\\c#\\suplemento\\excelbalanco\\formmapeamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|F:\\C#\\Suplemento\\ExcelBalanco\\formmapeamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|solutionrelative:formmapeamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|D:\\C#\\Suplemento\\ExcelBalanco\\formmapeamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|f:\\c#\\suplemento\\excelbalanco\\formmapeamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|solutionrelative:formmapeamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|D:\\C#\\Suplemento\\ExcelBalanco\\ribbonbalanco.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|F:\\C#\\Suplemento\\ExcelBalanco\\ribbonbalanco.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|solutionrelative:ribbonbalanco.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|D:\\C#\\Suplemento\\ExcelBalanco\\formselecaoarquivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|F:\\C#\\Suplemento\\ExcelBalanco\\formselecaoarquivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|solutionrelative:formselecaoarquivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|D:\\C#\\Suplemento\\ExcelBalanco\\formselecaoservico.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|F:\\C#\\Suplemento\\ExcelBalanco\\formselecaoservico.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|solutionrelative:formselecaoservico.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|D:\\C#\\Suplemento\\ExcelBalanco\\formselecaoservico.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|F:\\C#\\Suplemento\\ExcelBalanco\\formselecaoservico.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|solutionrelative:formselecaoservico.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|D:\\C#\\Suplemento\\ExcelBalanco\\formselecaoservico.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|F:\\C#\\Suplemento\\ExcelBalanco\\formselecaoservico.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|solutionrelative:formselecaoservico.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|D:\\C#\\Suplemento\\ExcelBalanco\\formselecaoarquivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|F:\\C#\\Suplemento\\ExcelBalanco\\formselecaoarquivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E627F3F3-F057-464C-8B6B-18CE691CF762}|ExcelBalanco.csproj|solutionrelative:formselecaoarquivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -48,9 +48,9 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "FormMapeamento.cs [Design]",
-              "DocumentMoniker": "D:\\C#\\Suplemento\\ExcelBalanco\\FormMapeamento.cs",
+              "DocumentMoniker": "F:\\C#\\Suplemento\\ExcelBalanco\\FormMapeamento.cs",
               "RelativeDocumentMoniker": "FormMapeamento.cs",
-              "ToolTip": "D:\\C#\\Suplemento\\ExcelBalanco\\FormMapeamento.cs [Design]",
+              "ToolTip": "F:\\C#\\Suplemento\\ExcelBalanco\\FormMapeamento.cs [Design]",
               "RelativeToolTip": "FormMapeamento.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-10T12:11:04.003Z",
@@ -60,11 +60,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "FormMapeamento.cs",
-              "DocumentMoniker": "D:\\C#\\Suplemento\\ExcelBalanco\\FormMapeamento.cs",
+              "DocumentMoniker": "F:\\C#\\Suplemento\\ExcelBalanco\\FormMapeamento.cs",
               "RelativeDocumentMoniker": "FormMapeamento.cs",
-              "ToolTip": "D:\\C#\\Suplemento\\ExcelBalanco\\FormMapeamento.cs",
+              "ToolTip": "F:\\C#\\Suplemento\\ExcelBalanco\\FormMapeamento.cs",
               "RelativeToolTip": "FormMapeamento.cs",
-              "ViewState": "AgIAAPkBAAAAAAAAAAAAAC4DAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAMYBAAAAAAAAAAAAAJMBAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-10T12:45:13.415Z",
               "EditorCaption": ""
@@ -73,9 +73,9 @@
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "RibbonBalanco.cs",
-              "DocumentMoniker": "D:\\C#\\Suplemento\\ExcelBalanco\\RibbonBalanco.cs",
+              "DocumentMoniker": "F:\\C#\\Suplemento\\ExcelBalanco\\RibbonBalanco.cs",
               "RelativeDocumentMoniker": "RibbonBalanco.cs",
-              "ToolTip": "D:\\C#\\Suplemento\\ExcelBalanco\\RibbonBalanco.cs",
+              "ToolTip": "F:\\C#\\Suplemento\\ExcelBalanco\\RibbonBalanco.cs",
               "RelativeToolTip": "RibbonBalanco.cs",
               "ViewState": "AgIAADUAAAAAAAAAAAAkwEYAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -85,9 +85,10 @@
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "FormSelecaoArquivo.cs [Design]",
-              "DocumentMoniker": "D:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoArquivo.cs",
+              "DocumentMoniker": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoArquivo.cs",
               "RelativeDocumentMoniker": "FormSelecaoArquivo.cs",
               "ToolTip": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoArquivo.cs [Design]",
+              "RelativeToolTip": "FormSelecaoArquivo.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-09T19:09:37.374Z"
             },
@@ -95,9 +96,9 @@
               "$type": "Document",
               "DocumentIndex": 4,
               "Title": "FormSelecaoServico.cs",
-              "DocumentMoniker": "D:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.cs",
+              "DocumentMoniker": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.cs",
               "RelativeDocumentMoniker": "FormSelecaoServico.cs",
-              "ToolTip": "D:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.cs",
+              "ToolTip": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.cs",
               "RelativeToolTip": "FormSelecaoServico.cs",
               "ViewState": "AgIAAO8AAAAAAAAAAAAgwAABAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -107,9 +108,10 @@
               "$type": "Document",
               "DocumentIndex": 5,
               "Title": "FormSelecaoServico.cs [Design]",
-              "DocumentMoniker": "D:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.cs",
+              "DocumentMoniker": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.cs",
               "RelativeDocumentMoniker": "FormSelecaoServico.cs",
               "ToolTip": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.cs [Design]",
+              "RelativeToolTip": "FormSelecaoServico.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-04T16:46:36.198Z"
             },
@@ -117,9 +119,9 @@
               "$type": "Document",
               "DocumentIndex": 6,
               "Title": "FormSelecaoServico.Designer.cs",
-              "DocumentMoniker": "D:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.Designer.cs",
+              "DocumentMoniker": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.Designer.cs",
               "RelativeDocumentMoniker": "FormSelecaoServico.Designer.cs",
-              "ToolTip": "D:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.Designer.cs",
+              "ToolTip": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoServico.Designer.cs",
               "RelativeToolTip": "FormSelecaoServico.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -129,9 +131,9 @@
               "$type": "Document",
               "DocumentIndex": 7,
               "Title": "FormSelecaoArquivo.cs",
-              "DocumentMoniker": "D:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoArquivo.cs",
+              "DocumentMoniker": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoArquivo.cs",
               "RelativeDocumentMoniker": "FormSelecaoArquivo.cs",
-              "ToolTip": "D:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoArquivo.cs",
+              "ToolTip": "F:\\C#\\Suplemento\\ExcelBalanco\\FormSelecaoArquivo.cs",
               "RelativeToolTip": "FormSelecaoArquivo.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAAAcwBIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",

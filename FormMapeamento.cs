@@ -43,12 +43,20 @@ namespace ExcelBalanco
 			// ASSINATURA DO EVENTO (O "Vigia do Grid)
 			dgvDetalhes.CellFormatting += dgvDetalhes_CellFormatting;
 
-			//Otimização para não piscar
-			typeof(DataGridView).InvokeMember("DoubleBuffered",
+            // Faltava este aqui embaixo! Sem ele, a esquerda nunca vai pintar.
+            dgvGenericos.CellFormatting += dgvGenericos_CellFormatting;
+
+            //Otimização para não piscar
+            typeof(DataGridView).InvokeMember("DoubleBuffered",
 				System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.SetProperty,
 				null, dgvDetalhes, new object[] { true });
 
-		}
+            // Dica: Adicione o DoubleBuffered no da esquerda também se ele for grande
+            typeof(DataGridView).InvokeMember("DoubleBuffered",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.SetProperty,
+                null, dgvGenericos, new object[] { true });
+
+        }
 
 
 		private void dgvGenericos_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -369,11 +377,6 @@ namespace ExcelBalanco
 				return;
 			}
 
-			//var linhaGenerica = dgvGenericos.SelectedRows[0];
-			//int indexPai = (int)linhaGenerica.Cells["colLinha2"].Value; // A linha oculta
-
-			// Extrai o nome do item para usar no texto de status depois
-			//string nomePai = linhaGenerica.Cells["colCodigo"].Value.ToString();
 
 			// 1. Tenta pegar o valor da coluna "colCodigo"
 			// 2. Se não achar, tenta "colDescricao"
@@ -398,38 +401,7 @@ namespace ExcelBalanco
 
 			int contadorNovos = 0;
 
-			// 3. Varrer a tabela da direita
-			/*foreach (DataGridViewRow row in dgvDetalhes.Rows)
-			{
-				// Verifica se o CheckBox está marcado
-				//bool isChecked = Convert.ToBoolean(row.Cells["chkColuna"].Value);
-
-				// Verifica se o CheckBox está marcado (Certifique-se que o NAME da coluna é chkColuna no Designer)
-				if (row.Cells["chkColuna"].Value != null && Convert.ToBoolean(row.Cells["chkColuna"].Value))
-				{
-					// PEGA O OBJETO DA DIREITA DIRETAMENTE (Evita erro de colLinha)
-					var itemFilho = (ItemDetalhado)row.DataBoundItem;
-					if (itemFilho != null)
-					{
-						//int linhaFilho = (int)row.Cells["colLinha"].Value;
-						//detalhesSelecionados.Add(linhaFilho);
-						int linhaFilho = itemFilho.Linha;
-
-						// Adiciona apenas se não estiver na lista (evita duplicados)
-						if (!vinculos[indexPai].Contains(linhaFilho))
-						{
-							vinculos[indexPai].Add(linhaFilho);
-							contadorNovos++;
-						}
-
-						// Feedback visual
-						// Opicional: Deixar a linha da direita cinza para mostrar que já foi usada
-						row.DefaultCellStyle.BackColor = Color.LightGray;
-						row.Cells["chkColuna"].Value = false; // Desmarca para o próximo
-
-					}
-				}
-			}*/
+			
 			foreach(DataGridViewRow row in dgvDetalhes.Rows)
 			{
 				if (row.Cells["chkColuna"].Value != null && Convert.ToBoolean(row.Cells["chkColuna"].Value))
@@ -452,7 +424,9 @@ namespace ExcelBalanco
 						}
 
 						// Limpa o checkbox para o próximo uso
-						row.Cells["chkColuna"].Value = false;
+						//row.Cells["chkColuna"].Value = false;
+						// Limpa o checkbox logicamente
+						itemFilho.Selecionado = false;
 					}
 				}
 			}
@@ -473,11 +447,15 @@ namespace ExcelBalanco
 
 				// Pinta a linha do pai de verde claro para indicar que está pronto
 				//linhaGenerica.DefaultCellStyle.BackColor = Color.LightGreen;
-				dgvGenericos.SelectedRows[0].DefaultCellStyle.BackColor = Color.LightGray;
+				//dgvGenericos.SelectedRows[0].DefaultCellStyle.BackColor = Color.LightGray;
 
-				// --- LINHA NOVA 2: Força o Grid a pintar o cadeado imediatamente ---
-				dgvDetalhes.Refresh();
-			}
+                // --- LINHA NOVA 2: Força o Grid a pintar o cadeado imediatamente ---
+                //dgvDetalhes.Refresh();
+                // ATENÇÃO: Não pintamos a linha aqui! 
+                // Apenas forçamos o Grid a reler as cores baseadas no dicionário atualizado.
+                dgvGenericos.Refresh();
+                dgvDetalhes.Refresh();
+            }
 			else
 			{
 				// Se o usuário esqueceu de selecionar algo:
@@ -488,7 +466,73 @@ namespace ExcelBalanco
 			}
 		}
 
-		private void btnOrganizar_Click(object sender, EventArgs e)
+        private void dgvDetalhes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            var row = dgvDetalhes.Rows[e.RowIndex];
+            var item = (ItemDetalhado)row.DataBoundItem;
+            if (item == null) return;
+
+            // Identifica o pai selecionado na esquerda
+            var itemPaiAtual = dgvGenericos.SelectedRows.Count > 0
+                ? (ItemGenerico)dgvGenericos.SelectedRows[0].DataBoundItem
+                : null;
+
+            // VERIFICAÇÃO DE OCUPAÇÃO	
+            if (instrumentosOcupados.ContainsKey(item.Linha))
+            {
+                int donoId = instrumentosOcupados[item.Linha];
+
+                if (itemPaiAtual != null && donoId == itemPaiAtual.Linha)
+                {
+                    // O item pertence ao pai selecionado: Cor de Destaque (Azul)
+                    e.CellStyle.BackColor = Color.LightCyan;
+                    if (dgvDetalhes.Columns[e.ColumnIndex].Name == "chkColuna")
+                        row.Cells[e.ColumnIndex].ReadOnly = false;
+                }
+                else
+                {
+                    // O item pertence a OUTRO pai: Bloqueia e pinta de Cinza
+                    e.CellStyle.BackColor = Color.LightGray;
+                    e.CellStyle.ForeColor = Color.DarkGray;
+
+                    // Bloqueia apenas a interação com o CheckBox
+                    if (dgvDetalhes.Columns[e.ColumnIndex].Name == "chkColuna")
+                        row.Cells[e.ColumnIndex].ReadOnly = true;
+                }
+            }
+            else
+            {
+                // Item livre: Garante o branco e o acesso
+                if (dgvDetalhes.Columns[e.ColumnIndex].Name == "chkColuna")
+                    row.Cells[e.ColumnIndex].ReadOnly = false;
+            }
+
+        }
+
+        private void dgvGenericos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            var itemPai = (ItemGenerico)dgvGenericos.Rows[e.RowIndex].DataBoundItem;
+            if (itemPai == null) return;
+
+            // Se este Pai tem filhos vinculados no dicionário, fica cinza
+            if (vinculos.ContainsKey(itemPai.Linha))
+            {
+                e.CellStyle.BackColor = Color.LightGray;
+				e.CellStyle.ForeColor = Color.Black;	// Garante que o texto seja legível
+            }
+            else
+            {
+				// Trocar Color.Empty por Color.White para evitar o fundo preto/sobreposto
+                e.CellStyle.BackColor = Color.White;
+				e.CellStyle.ForeColor = Color.Black;
+            }
+        }
+
+        private void btnOrganizar_Click(object sender, EventArgs e)
 		{
 			// Usa a planilha que foi salva no mapeamento
 			Excel.Worksheet ws = wsAtiva ?? Globals.ThisAddIn.Application.ActiveSheet;
@@ -655,19 +699,21 @@ namespace ExcelBalanco
 				// 1. NOVIDADE: Limpa a ocupaçao na memória global ---
 				foreach(int linhaFilho in filhosParaLimpar)
 				{
-					if(instrumentosOcupados.ContainsKey(linhaFilho))
+					//if(instrumentosOcupados.ContainsKey(linhaFilho))
 						instrumentosOcupados.Remove(linhaFilho);
 				}
 
 				// 2. RESET VISUAL DA DIREITA (O SEGREDO AQUI)
 				// Em vez de loop, vamos resetar o estilo padrão do Grid e invalidar
 				// Isso força o evento CellFormatting a repintar TUDO do zero
-				foreach (DataGridViewRow row in dgvDetalhes.Rows)
+				/*foreach (DataGridViewRow row in dgvDetalhes.Rows)
 				{
 					// Nota: agora usamos dgvDetalhes.Rows corretamente
 					row.DefaultCellStyle.BackColor = Color.Empty;
 					row.DefaultCellStyle.ForeColor = Color.Empty;
-				}
+				}*/
+				// 2. Remove do dicionário de vínculos
+				vinculos.Remove(indexPai);
 
 				// 3. Limpa as células no Excel
 				if (wsAtiva != null)
@@ -683,24 +729,37 @@ namespace ExcelBalanco
 				}
 
 				// 4. Remove do dicionário de vínculos
-				vinculos.Remove(indexPai);
+				//vinculos.Remove(indexPai);
+				// --- O PULO DO GATO: RESET TOTAL DE ESTILOS---
+				// Isso remove qualquer BackColor que tenha sido "fixado" manualmente nas linhas
+				foreach(DataGridViewRow row in dgvDetalhes.Rows)
+				{
+					row.DefaultCellStyle = null;	// Reseta o objeto de estilo para o padrão do Grid
+				}
+				foreach(DataGridViewRow row in dgvGenericos.Rows)
+				{
+					row.DefaultCellStyle = null;
+				}
 
 				// Reset visual radical
 				// 5. Volta a cor do Pai (Esquerda) para o padrão
-				dgvGenericos.SelectedRows[0].DefaultCellStyle.BackColor = Color.Empty;
+				//dgvGenericos.SelectedRows[0].DefaultCellStyle.BackColor = Color.Empty;
 
 				// E para a DIREITA, forçamos o Grid a "esquecer" as cores customizadas
 				// Desvinculamos e vinculamos o DataSource rapidamente
-				dgvDetalhes.DataSource = null;
-				dgvDetalhes.DataSource = bsDetalhes; // bsDetalhes é o seu BindingSource global
+				//dgvDetalhes.DataSource = null;
+				//dgvDetalhes.DataSource = bsDetalhes; // bsDetalhes é o seu BindingSource global
 
 
+				// Feedback visual via Refresh (CellFormatting fará o resto)
 				lblStatus.Text = $"Vínculos de '{itemPai.Descricao}' removidos.";
 				lblStatus.ForeColor = Color.OrangeRed;
 
 				// 6. FORÇA O REDESENHO TOTAL
-				dgvDetalhes.Refresh();
-				dgvGenericos.Refresh();
+				//dgvDetalhes.Refresh();
+				//dgvGenericos.Refresh();
+				dgvDetalhes.Invalidate();	// Força repintura total
+				dgvGenericos.Invalidate();
 			}
 		}
 		
@@ -764,51 +823,6 @@ namespace ExcelBalanco
 			dgvDetalhes.DataSource = listaFiltrada;
 
 			dgvDetalhes.Refresh();
-		}
-
-		private void dgvDetalhes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-		{
-			if (e.RowIndex < 0) return;
-
-			var row = dgvDetalhes.Rows[e.RowIndex];
-			var item = (ItemDetalhado)row.DataBoundItem;
-			if (item == null) return;
-
-			// Identifica o pai selecionado na esquerda
-			var itemPaiAtual = dgvGenericos.SelectedRows.Count > 0
-				? (ItemGenerico)dgvGenericos.SelectedRows[0].DataBoundItem
-				: null;
-
-			// VERIFICAÇÃO DE OCUPAÇÃO	
-			if(instrumentosOcupados.ContainsKey(item.Linha))
-			{
-				int donoId = instrumentosOcupados[item.Linha];
-
-				if(itemPaiAtual!=null && donoId==itemPaiAtual.Linha)
-				{
-					// O item pertence ao pai selecionado: Cor de Destaque (Azul)
-					e.CellStyle.BackColor = Color.LightCyan;
-					if (dgvDetalhes.Columns[e.ColumnIndex].Name == "chkColuna")
-						row.Cells[e.ColumnIndex].ReadOnly = false;
-				}
-				else
-				{
-					// O item pertence a OUTRO pai: Bloqueia e pinta de Cinza
-					e.CellStyle.BackColor = Color.LightGray;
-					e.CellStyle.ForeColor = Color.DarkGray;
-
-					// Bloqueia apenas a interação com o CheckBox
-					if (dgvDetalhes.Columns[e.ColumnIndex].Name == "chkColuna")
-						row.Cells[e.ColumnIndex].ReadOnly = true;
-				}
-			}
-			else
-			{
-				// Item livre: Garante o branco e o acesso
-				if (dgvDetalhes.Columns[e.ColumnIndex].Name == "chkColuna")
-					row.Cells[e.ColumnIndex].ReadOnly = false;
-			}
-
 		}
 	}
 }
