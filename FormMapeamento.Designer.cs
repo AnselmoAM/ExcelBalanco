@@ -33,6 +33,7 @@
 			this.colDescricao = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.colPreco = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.colLinha = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.btnProcessarSobras = new System.Windows.Forms.Button();
 			this.lblFiltrar = new System.Windows.Forms.Label();
 			this.txtPesquisa = new System.Windows.Forms.TextBox();
 			this.btnLimparItem = new System.Windows.Forms.Button();
@@ -44,11 +45,11 @@
 			this.dgvDetalhes = new System.Windows.Forms.DataGridView();
 			this.chkColuna = new System.Windows.Forms.DataGridViewCheckBoxColumn();
 			this.colDescription = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.colNomeContrato = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.colCodigo = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.colEspecificacao = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.colLinha2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.colValorUnitario = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.btnProcessarSobras = new System.Windows.Forms.Button();
 			((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
 			this.splitContainer1.Panel1.SuspendLayout();
 			this.splitContainer1.Panel2.SuspendLayout();
@@ -132,6 +133,16 @@
 			this.colLinha.Name = "colLinha";
 			this.colLinha.ReadOnly = true;
 			this.colLinha.Visible = false;
+			// 
+			// btnProcessarSobras
+			// 
+			this.btnProcessarSobras.Location = new System.Drawing.Point(0, 169);
+			this.btnProcessarSobras.Name = "btnProcessarSobras";
+			this.btnProcessarSobras.Size = new System.Drawing.Size(90, 35);
+			this.btnProcessarSobras.TabIndex = 9;
+			this.btnProcessarSobras.Text = "Agrupar Sobras";
+			this.btnProcessarSobras.UseVisualStyleBackColor = true;
+			this.btnProcessarSobras.Click += new System.EventHandler(this.btnProcessarSobras_Click);
 			// 
 			// lblFiltrar
 			// 
@@ -219,6 +230,7 @@
 			this.dgvDetalhes.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.chkColuna,
             this.colDescription,
+            this.colNomeContrato,
             this.colCodigo,
             this.colEspecificacao,
             this.colLinha2,
@@ -256,6 +268,13 @@
 			this.colDescription.Name = "colDescription";
 			this.colDescription.ReadOnly = true;
 			this.colDescription.Width = 140;
+			// 
+			// colNomeContrato
+			// 
+			this.colNomeContrato.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+			this.colNomeContrato.DataPropertyName = "NomeContrato";
+			this.colNomeContrato.HeaderText = "Nome Contrato";
+			this.colNomeContrato.Name = "colNomeContrato";
 			// 
 			// colCodigo
 			// 
@@ -296,16 +315,6 @@
 			this.colValorUnitario.ReadOnly = true;
 			this.colValorUnitario.Width = 60;
 			// 
-			// btnProcessarSobras
-			// 
-			this.btnProcessarSobras.Location = new System.Drawing.Point(0, 169);
-			this.btnProcessarSobras.Name = "btnProcessarSobras";
-			this.btnProcessarSobras.Size = new System.Drawing.Size(90, 35);
-			this.btnProcessarSobras.TabIndex = 9;
-			this.btnProcessarSobras.Text = "Agrupar Sobras";
-			this.btnProcessarSobras.UseVisualStyleBackColor = true;
-			this.btnProcessarSobras.Click += new System.EventHandler(this.btnProcessarSobras_Click);
-			// 
 			// FormMapeamento
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -342,14 +351,15 @@
 		private System.Windows.Forms.DataGridViewTextBoxColumn colPreco;
 		private System.Windows.Forms.DataGridViewTextBoxColumn colLinha;
 		private System.Windows.Forms.Button btnLimparItem;
+		private System.Windows.Forms.TextBox txtPesquisa;
+		private System.Windows.Forms.Label lblFiltrar;
+		private System.Windows.Forms.Button btnProcessarSobras;
 		private System.Windows.Forms.DataGridViewCheckBoxColumn chkColuna;
 		private System.Windows.Forms.DataGridViewTextBoxColumn colDescription;
+		private System.Windows.Forms.DataGridViewTextBoxColumn colNomeContrato;
 		private System.Windows.Forms.DataGridViewTextBoxColumn colCodigo;
 		private System.Windows.Forms.DataGridViewTextBoxColumn colEspecificacao;
 		private System.Windows.Forms.DataGridViewTextBoxColumn colLinha2;
 		private System.Windows.Forms.DataGridViewTextBoxColumn colValorUnitario;
-		private System.Windows.Forms.TextBox txtPesquisa;
-		private System.Windows.Forms.Label lblFiltrar;
-		private System.Windows.Forms.Button btnProcessarSobras;
 	}
 }

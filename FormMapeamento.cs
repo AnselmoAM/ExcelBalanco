@@ -102,16 +102,34 @@ namespace ExcelBalanco
 			// PARTE B: MAPEIA ORIGENS NA LISTA 2 ---
 			// Usando Type.Missing para os parâmetros que não queremos preencher
 			rangeContrato = ws.Columns[1].Find(
-				"CONTRATO", 
-				Type.Missing,
-				Excel.XlFindLookIn.xlValues,
-				Excel.XlLookAt.xlWhole,
-				Excel.XlSearchOrder.xlByRows,
-				Excel.XlSearchDirection.xlNext,
-				false,
-				Type.Missing,
-				Type.Missing);
-			if(rangeContrato != null)
+				//"CONTRATO", 
+				"FINAL",
+				//Type.Missing,
+				//Excel.XlFindLookIn.xlValues,
+				//Excel.XlLookAt.xlWhole,
+				//Excel.XlSearchOrder.xlByRows,
+				//Excel.XlSearchDirection.xlNext,
+				//false,
+				//Type.Missing,
+				//Type.Missing);
+				LookAt: Excel.XlLookAt.xlPart,        // Permite encontrar "Lista de instrumentos FINAL"
+				SearchOrder: Excel.XlSearchOrder.xlByRows,
+				MatchCase: false);                   // Ignora se é MAIÚSCULO ou minúsculo
+			
+			// Verificação
+			/*
+			if (rangeContrato != null)
+			{
+				MessageBox.Show("Achei 'FINAL' na linha: " + rangeContrato.Row);
+			}
+			else
+			{
+				MessageBox.Show("ERRO: Não encontrei a palavra 'FINAL' na coluna A!");
+				return;
+			}
+			*/
+
+			if (rangeContrato != null)
 			{
 				int linhaCab2 = rangeContrato.Row + 1;
 				for(int c=1;c<=50;c++)
@@ -139,7 +157,9 @@ namespace ExcelBalanco
 				string valorNome = ws.Cells[i, rangeNamePrincipal.Column].Value?.ToString();
 
 				// Se bater no "CONTRATO" ou linha vazia, para o loop
-				if (string.IsNullOrEmpty(valorNome) || valorNome.ToUpper().Trim() == "CONTRATO")
+				if (string.IsNullOrEmpty(valorNome) || valorNome.ToUpper().Contains("LISTA")
+		|| valorNome.ToUpper().Contains("INSTRUMENTO"))
+
 					break;
 
 				// Pega o preço (usando a colPreco) + com segurança
@@ -195,12 +215,21 @@ namespace ExcelBalanco
 			Excel.Range cPreco = rangeLinhaCab.Find("Uni", LookAt: Excel.XlLookAt.xlPart);
 			Excel.Range cCert = rangeLinhaCab.Find("Certif", LookAt: Excel.XlLookAt.xlPart);
 
+			// CORREÇÃO AQUI: Busca específica para Nome_contrato ou variações
+			Excel.Range cNome_ = rangeLinhaCab.Find("Nome_contrato", LookAt: Excel.XlLookAt.xlPart);
+			if (cNome_ == null) cNome_ = rangeLinhaCab.Find("Nome_", LookAt: Excel.XlLookAt.xlPart);
+			if (cNome_ == null) cNome_ = rangeLinhaCab.Find("Contrato", LookAt: Excel.XlLookAt.xlPart);
+
 			// Se não achar a coluna de descrição, tenta a coluna 1 como plano B
 			int colDescIdx = (cDesc != null) ? cDesc.Column : 1;    // Padrão Coluna 1
 			int colCodigIdx = (cCodig != null) ? cCodig.Column : 0;
 			int colEspecIdx = (cEspec != null) ? cEspec.Column : 0;
 			int colPrecoIdx = (cPreco != null) ? cPreco.Column : 0;
 			int colCertIdx = (cCert != null) ? cCert.Column : 0;
+			int colNome_Idx = (cNome_ != null) ? cNome_.Column : 0;
+
+			// DEBUG RÁPIDO: Se não carregar nada, descomente a linha abaixo para ver qual coluna falhou
+			//MessageBox.Show($"Desc: {colDescIdx}, Preco: {colPrecoIdx}, NomeContrato: {colNome_Idx}");
 
 			// Começa a ler os dados
 			int linhaInicioDados = linhaCabecalhoDetalhes + 1;
@@ -208,10 +237,20 @@ namespace ExcelBalanco
 			// Vamos ler até 20000 linhas ou até achar uma descrição vazia
 			for(int i= linhaInicioDados; i< linhaInicioDados + 20000;i++)
 			{
+				// 1. MAPEIA A COLUNA DE REFERÊNCIA (A que nunca está vazia)
+				// Se colNome_Idx existir, usamos ela. Se não, tentamos Código.
+				int colMestra = (colNome_Idx > 0) ? colNome_Idx : (colCodigIdx > 0 ? colCodigIdx : colDescIdx);
+
+				var celulaReferencia = ws.Cells[i, colMestra].Value;
+
+				// 2. NOVA REGRA DE PARADA: Só para se a coluna mestra estiver vazia
+				if (celulaReferencia == null || string.IsNullOrWhiteSpace(celulaReferencia.ToString()))
+					break;
+
 				string desc = ws.Cells[i, colDescIdx].Value?.ToString();
 
 				// Se a descrição sumir (for vazia) , acabou a lista
-				if (string.IsNullOrEmpty(desc)) break;
+				//if (string.IsNullOrEmpty(desc)) break;
 
 				// Pega o código se a coluna existir
 				string codigoItem = "";
@@ -241,6 +280,13 @@ namespace ExcelBalanco
 					certificadoItem = ws.Cells[i, colCertIdx].Value?.ToString() ?? "";
 				}
 
+				// Pega o NomeContrato se a coluna existir
+				string nomeContratoItem = "";
+				if (colNome_Idx > 0)
+				{
+					nomeContratoItem = ws.Cells[i, colNome_Idx].Value?.ToString() ?? "";
+				}
+
 				listaDetalhes.Add(new ItemDetalhado
 				{
 					Selecionado = false,
@@ -248,6 +294,7 @@ namespace ExcelBalanco
 					Descricao = desc,
 					Codigo = codigoItem,
 					Certificado = certificadoItem,
+					NomeContrato = nomeContratoItem,
 					Especificacao = espec,
 					ValorUnitario=valorStr
 				});
@@ -275,6 +322,9 @@ namespace ExcelBalanco
 
 			if (dgvDetalhes.Columns["colPrecoDetalhe"] != null)
 				dgvDetalhes.Columns["colPrecoDetalhe"].DataPropertyName = "ValorUnitario";
+			
+			if (dgvDetalhes.Columns["colNomeContrato"] != null)
+				dgvDetalhes.Columns["colNomeContrato"].DataPropertyName = "NomeContrato";
 
 			if (dgvDetalhes.Columns["chkColuna"] != null)
 				dgvDetalhes.Columns["chkColuna"].DataPropertyName = "Selecionado";
@@ -696,7 +746,7 @@ namespace ExcelBalanco
 			public int Linha { get; set; }
 			public string Descricao { get; set; }
 			public string ValorUnitario { get; set; }
-			
+			public string NomeContrato { get; set; }
 			// Exemplo de futuras colunas:
 			public string Especificacao{ get; set; }
 			public string Codigo { get; set; }
